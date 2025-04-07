@@ -8,6 +8,7 @@ from contextlib import contextmanager
 import click
 import requests
 from loguru import logger
+from security import safe_command
 
 
 def _command(command: str, capture_output: bool) -> str:
@@ -26,7 +27,7 @@ def _command(command: str, capture_output: bool) -> str:
                 print(e.stdout.decode())
                 print(e.stderr.decode())
                 raise e
-        subprocess.run(command, shell=False, check=True)
+        safe_command.run(subprocess.run, command, shell=False, check=True)
 
 
 def _get_git_root() -> str:
