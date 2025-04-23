@@ -11,6 +11,7 @@ import re
 
 import requests
 from langchain import text_splitter
+from security import safe_requests
 
 
 def article_regex() -> str:
@@ -26,7 +27,7 @@ def article_text(url: str, article_regex: str) -> str:
     :return: sub-portion of the HTML
     """
     try:
-        html = requests.get(url)
+        html = safe_requests.get(url)
     except requests.exceptions.RequestException as e:
         raise Exception(f"Failed to get URL: {url}") from e
     article = re.findall(article_regex, html.text, re.DOTALL)

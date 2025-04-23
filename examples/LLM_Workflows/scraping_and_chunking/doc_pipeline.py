@@ -10,12 +10,11 @@ Things this module does.
 """
 
 import re
-
-import requests
 from langchain import text_splitter
 from langchain_core import documents
 
 from hamilton.htypes import Collect, Parallelizable
+from security import safe_requests
 
 
 def sitemap_text(sitemap_url: str = "https://hamilton.dagworks.io/en/latest/sitemap.xml") -> str:
@@ -24,7 +23,7 @@ def sitemap_text(sitemap_url: str = "https://hamilton.dagworks.io/en/latest/site
     :param sitemap_url: the URL of sitemap.xml file
     :return:
     """
-    sitemap = requests.get(sitemap_url)
+    sitemap = safe_requests.get(sitemap_url)
     return sitemap.text
 
 
@@ -65,7 +64,7 @@ def article_text(url: str, article_regex: str) -> str:
     :param article_regex: the regext to use to get the contents out of.
     :return: sub-portion of the HTML
     """
-    html = requests.get(url)
+    html = safe_requests.get(url)
     article = re.findall(article_regex, html.text, re.DOTALL)
     if not article:
         raise ValueError(f"No article found in {url}")

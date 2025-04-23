@@ -8,6 +8,7 @@ from contextlib import contextmanager
 import click
 import requests
 from loguru import logger
+from security import safe_requests
 
 
 def _command(command: str, capture_output: bool) -> str:
@@ -36,7 +37,7 @@ def _get_git_root() -> str:
 def open_when_ready(check_url: str, open_url: str):
     while True:
         try:
-            response = requests.get(check_url)
+            response = safe_requests.get(check_url)
             if response.status_code == 200:
                 webbrowser.open(open_url)
                 return

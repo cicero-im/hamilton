@@ -9,9 +9,9 @@ import re
 
 import doc_pipeline
 import pyspark.sql as ps
-import requests
 
 from hamilton.plugins import h_spark
+from security import safe_requests
 
 
 def spark_session(app_name: str) -> ps.SparkSession:
@@ -25,7 +25,7 @@ def sitemap_text(sitemap_url: str = "https://hamilton.dagworks.io/en/latest/site
     :return:
     """
     try:
-        sitemap = requests.get(sitemap_url)
+        sitemap = safe_requests.get(sitemap_url)
     except Exception as e:
         raise RuntimeError(
             f"Failed to fetch sitemap from {sitemap_url}. Original error: {str(e)}"

@@ -17,6 +17,7 @@ import requests
 from hamilton_sdk.api.projecttypes import GitInfo
 from hamilton_sdk.tracking.utils import make_json_safe
 from requests import HTTPError
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -301,7 +302,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
 
     def validate_auth(self):
         logger.debug(f"Validating auth against {self.base_url}/phone_home")
-        response = requests.get(
+        response = safe_requests.get(
             f"{self.base_url}/phone_home", headers=self._common_headers(), verify=self.verify
         )
         try:
@@ -321,7 +322,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
         slurp_code: Callable[[], Dict[str, str]],
     ) -> int:
         logger.debug(f"Checking if code version {code_hash} exists for project {project_id}")
-        response = requests.get(
+        response = safe_requests.get(
             f"{self.base_url}/project_versions/exists?project_id={project_id}&code_hash={code_hash}",
             headers=self._common_headers(),
             verify=self.verify,
@@ -372,7 +373,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
 
     def project_exists(self, project_id: int) -> bool:
         logger.debug(f"Checking if project {project_id} exists")
-        response = requests.get(
+        response = safe_requests.get(
             f"{self.base_url}/projects/{project_id}",
             headers=self._common_headers(),
             verify=self.verify,
@@ -415,7 +416,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
                 "dag_name": name,
             }
         )
-        response = requests.get(
+        response = safe_requests.get(
             f"{self.base_url}/dag_templates/exists/?dag_hash={dag_hash}&{params}",
             headers=self._common_headers(),
             verify=self.verify,
