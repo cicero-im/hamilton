@@ -9,6 +9,7 @@ import typing_inspect
 
 from hamilton.base import SimplePythonGraphAdapter
 from hamilton.node import Node
+import fickling
 
 logger = logging.getLogger(__name__)
 
@@ -192,7 +193,7 @@ def write_pickle_object(data: object, filepath: str, name: str) -> None:
 def read_pickle_object(data: object, filepath: str) -> object:
     """Reads a pickle file"""
     with open(filepath, "rb") as file:
-        return pickle.load(file)
+        return fickling.load(file)
 
 
 class CachingGraphAdapter(SimplePythonGraphAdapter):

@@ -30,6 +30,7 @@ import random  # for generating run IDs
 import sys
 import zipfile
 from typing import List, Tuple  # for type hints
+import fickling
 
 logger = logging.getLogger(__name__)
 
@@ -328,7 +329,7 @@ def embedding_cache(embedding_cache_path: str) -> dict:
     """
     try:
         with open(embedding_cache_path, "rb") as f:
-            embedding_cache = pickle.load(f)
+            embedding_cache = fickling.load(f)
     except FileNotFoundError:
         precomputed_embedding_cache_path = (
             "https://cdn.openai.com/API/examples/data/snli_embedding_cache.pkl"
