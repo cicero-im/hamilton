@@ -25,7 +25,7 @@ def sitemap_text(sitemap_url: str = "https://hamilton.dagworks.io/en/latest/site
     :return:
     """
     try:
-        sitemap = requests.get(sitemap_url)
+        sitemap = requests.get(sitemap_url, timeout=60)
     except Exception as e:
         raise RuntimeError(
             f"Failed to fetch sitemap from {sitemap_url}. Original error: {str(e)}"

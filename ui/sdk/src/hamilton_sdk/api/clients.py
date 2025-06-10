@@ -267,7 +267,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
                 },
                 headers=self._common_headers(),
                 verify=self.verify,
-            )
+            timeout=60)
             try:
                 response.raise_for_status()
                 logger.debug(f"Updated tasks for DAG run {dag_run_id}")
@@ -302,8 +302,8 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
     def validate_auth(self):
         logger.debug(f"Validating auth against {self.base_url}/phone_home")
         response = requests.get(
-            f"{self.base_url}/phone_home", headers=self._common_headers(), verify=self.verify
-        )
+            f"{self.base_url}/phone_home", headers=self._common_headers(), verify=self.verify, 
+        timeout=60)
         try:
             response.raise_for_status()
             logger.debug(f"Successfully validated auth against {self.base_url}/phone_home")
@@ -325,7 +325,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
             f"{self.base_url}/project_versions/exists?project_id={project_id}&code_hash={code_hash}",
             headers=self._common_headers(),
             verify=self.verify,
-        )
+        timeout=60)
         try:
             response.raise_for_status()
             logger.debug(f"Code version {code_hash} exists for project {project_id}")
@@ -358,7 +358,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
                 "code_log": {"files": code_slurped},
             },
             verify=self.verify,
-        )
+        timeout=60)
         try:
             code_version_created.raise_for_status()
             logger.debug(f"Created code version {code_hash} for project {project_id}")
@@ -376,7 +376,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
             f"{self.base_url}/projects/{project_id}",
             headers=self._common_headers(),
             verify=self.verify,
-        )
+        timeout=60)
         try:
             response.raise_for_status()
             logger.debug(f"Project {project_id} exists")
@@ -419,7 +419,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
             f"{self.base_url}/dag_templates/exists/?dag_hash={dag_hash}&{params}",
             headers=self._common_headers(),
             verify=self.verify,
-        )
+        timeout=60)
         response.raise_for_status()
         logger.debug(f"DAG template {dag_hash} exists for project {project_id}")
         data = response.json()
@@ -449,7 +449,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
             },
             headers=self._common_headers(),
             verify=self.verify,
-        )
+        timeout=60)
         try:
             dag_template_created.raise_for_status()
             logger.debug(f"Created DAG template {dag_hash} for project {project_id}")
@@ -478,7 +478,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
                 }
             ),
             verify=self.verify,
-        )
+        timeout=60)
         try:
             response.raise_for_status()
             logger.debug(f"Created DAG run for project version {dag_template_id}")
@@ -519,7 +519,7 @@ class BasicSynchronousHamiltonClient(HamiltonClient):
             json=make_json_safe({"run_status": status, "run_end_time": datetime.datetime.utcnow()}),
             headers=self._common_headers(),
             verify=self.verify,
-        )
+        timeout=60)
         try:
             response.raise_for_status()
             logger.debug(f"Logged end of DAG run {dag_run_id}")

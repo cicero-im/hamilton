@@ -26,7 +26,7 @@ def article_text(url: str, article_regex: str) -> str:
     :return: sub-portion of the HTML
     """
     try:
-        html = requests.get(url)
+        html = requests.get(url, timeout=60)
     except requests.exceptions.RequestException as e:
         raise Exception(f"Failed to get URL: {url}") from e
     article = re.findall(article_regex, html.text, re.DOTALL)

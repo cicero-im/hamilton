@@ -14,7 +14,7 @@ from .resources import DataGeneratorResource
 @asset
 def topstory_ids() -> None:
     newstories_url = "https://hacker-news.firebaseio.com/v0/topstories.json"
-    top_new_story_ids = requests.get(newstories_url).json()[:100]
+    top_new_story_ids = requests.get(newstories_url, timeout=60).json()[:100]
 
     os.makedirs("data", exist_ok=True)
     with open("data/topstory_ids.json", "w") as f:
@@ -28,7 +28,7 @@ def topstories(context: AssetExecutionContext) -> MaterializeResult:
 
     results = []
     for item_id in topstory_ids:
-        item = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{item_id}.json").json()
+        item = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{item_id}.json", timeout=60).json()
         results.append(item)
 
         if len(results) % 20 == 0:

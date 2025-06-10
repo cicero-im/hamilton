@@ -41,7 +41,7 @@ def _load_image(uri: str, format: str) -> Image:
         with open(uri, "rb") as f:
             data = f.read()
     elif parsed.scheme.strip() in ("https", "http"):  # URL to copy over
-        response = requests.get(uri)
+        response = requests.get(uri, timeout=60)
         data = response.content
     image = Image.open(io.BytesIO(data))
     if format in ("jpeg", "jpg"):  # TODO -- add more formats if they don't support it

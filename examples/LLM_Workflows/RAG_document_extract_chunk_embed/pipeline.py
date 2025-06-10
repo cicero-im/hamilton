@@ -54,7 +54,7 @@ def raw_document(url: str, html_regex: str) -> Document:
     :param html_regex: the regext to use to get the contents out of.
     :return: sub-portion of the HTML
     """
-    html_text = requests.get(url).text
+    html_text = requests.get(url, timeout=60).text
     article = re.findall(html_regex, html_text, re.DOTALL)
     if not article:
         raise ValueError(f"No article found in {url}")
