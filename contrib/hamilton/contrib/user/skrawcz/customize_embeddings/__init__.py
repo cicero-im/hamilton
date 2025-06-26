@@ -26,10 +26,10 @@ SOFTWARE.
 import logging
 import os
 import pickle  # for saving the embeddings cache
-import random  # for generating run IDs
 import sys
 import zipfile
 from typing import List, Tuple  # for type hints
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -525,7 +525,7 @@ def optimize_matrix(
     :param save_results:
     :return: dataframe cataloging the optimization results.
     """
-    run_id = random.randint(0, 2**31 - 1)  # (range is arbitrary)
+    run_id = secrets.SystemRandom().randint(0, 2**31 - 1)  # (range is arbitrary)
     # convert from dataframe to torch tensors
     # e is for embedding, s for similarity label
 

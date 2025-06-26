@@ -5,7 +5,6 @@ import logging
 import pdb
 import pickle
 import pprint
-import random
 import shelve
 import time
 from functools import partial
@@ -19,6 +18,7 @@ from hamilton.lifecycle import (
     NodeExecutionHook,
     NodeExecutionMethod,
 )
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -439,7 +439,7 @@ class CacheAdapter(NodeExecutionHook, NodeExecutionMethod, GraphExecutionHook):
 
 
 def wait_random(mean: float, stddev: float):
-    sleep_time = random.gauss(mu=mean, sigma=stddev)
+    sleep_time = secrets.SystemRandom().gauss(mu=mean, sigma=stddev)
     if sleep_time < 0:
         sleep_time = 0
     time.sleep(sleep_time)

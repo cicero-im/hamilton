@@ -2,7 +2,6 @@ import datetime
 import hashlib
 import logging
 import os
-import random
 import traceback
 from datetime import timezone
 from types import ModuleType
@@ -18,6 +17,7 @@ from hamilton import graph as h_graph
 from hamilton import node
 from hamilton.data_quality import base as dq_base
 from hamilton.lifecycle import base
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -112,7 +112,7 @@ class HamiltonTracker(
     ):
         """Registers the DAG to get an ID."""
         if self.seed is None:
-            self.seed = random.random()
+            self.seed = secrets.SystemRandom().random()
         logger.debug("post_graph_construct")
         fg_id = id(graph)
         if fg_id in self.dag_template_id_cache:

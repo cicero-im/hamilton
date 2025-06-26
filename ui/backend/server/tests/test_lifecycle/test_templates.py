@@ -1,4 +1,3 @@
-import random
 import string
 from typing import List, Tuple
 
@@ -14,6 +13,7 @@ from trackingserver_template.schema import (
 )
 
 from tests.test_lifecycle.test_projects import _setup_sample_project
+import secrets
 
 
 def _generate_some_sample_nodes(
@@ -65,7 +65,7 @@ def _generate_sample_dag_template(
         template_type="HAMILTON",
         config={"config_key": "config_value"},
         # Random one for now
-        dag_hash="".join(random.choices(string.ascii_letters + string.digits, k=64)),
+        dag_hash="".join(secrets.SystemRandom().choices(string.ascii_letters + string.digits, k=64)),
         nodes=nodes,
         code_artifacts=code_artifacts,
         code_log=CodeLog(files=[File(path="path/to/file", contents="file contents")]),
@@ -77,7 +77,7 @@ def _generate_sample_dag_template(
             "committed": True,
         },
         code_version_info_schema=1,
-        code_hash="".join(random.choices(string.ascii_letters + string.digits, k=64)),
+        code_hash="".join(secrets.SystemRandom().choices(string.ascii_letters + string.digits, k=64)),
         tags={"dag_template_name": "sample_dag_template"},
     )
 

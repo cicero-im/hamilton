@@ -1,11 +1,11 @@
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
-from random import Random
 from typing import Sequence, Union
 
 from dagster import ConfigurableResource
 from faker import Faker
 from pydantic import Field
+import secrets
 
 # This file holds a resource you'll use in the tutorial
 # You won't need to use this file/class until the Connecting to External Services section of the tutorial (Part 8).
@@ -65,7 +65,7 @@ class DataGenerator:
     def __init__(self, seed: int = 0):
         self.seed = seed
         self.fake = Faker()
-        self.random = Random(seed)
+        self.random = secrets.SystemRandom().Random(seed)
 
     def generate_signup(self, date) -> Signup:
         registered_at = self.fake.date_time_between_dates(date, date + timedelta(days=1))
@@ -88,7 +88,7 @@ class DataGenerator:
     def get_signups_for_date(self, date: datetime) -> Sequence[Signup]:
         date_to_seed = date.strftime("%Y%m%d")
         Faker.seed(date_to_seed)
-        self.random = Random(date_to_seed)
+        self.random = secrets.SystemRandom().Random(date_to_seed)
 
         signups = []
         num_signups = self.random.randint(25, 100)
@@ -99,7 +99,7 @@ class DataGenerator:
 
         new_seed = self.random.randint(0, 100000)
         Faker.seed(new_seed)
-        self.random = Random(new_seed)
+        self.random = secrets.SystemRandom().Random(new_seed)
         return sorted(signups, key=lambda x: x["registered_at"])
 
     def get_signups_for_dates(
