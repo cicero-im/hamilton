@@ -13,6 +13,7 @@ import requests
 from django.core.management import execute_from_command_line
 
 import hamilton_ui
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +54,7 @@ def set_env_variables(vars: dict):
 def _open_when_ready(check_url: str, open_url: str):
     while True:
         try:
-            response = requests.get(check_url)
+            response = safe_requests.get(check_url)
             if response.status_code == 200:
                 webbrowser.open(open_url)
                 return

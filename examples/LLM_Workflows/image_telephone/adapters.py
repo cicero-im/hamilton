@@ -6,11 +6,11 @@ from typing import Any, Collection, Dict, Type
 from urllib import parse
 
 import boto3
-import requests
 from PIL import Image
 
 from hamilton.io.data_adapters import DataSaver
 from hamilton.registry import register_adapter
+from security import safe_requests
 
 client = boto3.client("s3")
 
@@ -41,7 +41,7 @@ def _load_image(uri: str, format: str) -> Image:
         with open(uri, "rb") as f:
             data = f.read()
     elif parsed.scheme.strip() in ("https", "http"):  # URL to copy over
-        response = requests.get(uri)
+        response = safe_requests.get(uri)
         data = response.content
     image = Image.open(io.BytesIO(data))
     if format in ("jpeg", "jpg"):  # TODO -- add more formats if they don't support it

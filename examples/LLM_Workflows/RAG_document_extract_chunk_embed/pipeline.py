@@ -3,6 +3,7 @@ Modules that mirrors the pipeline the code in the notebook creates.
 """
 
 from typing import NamedTuple, Optional
+from security import safe_requests
 
 
 class Chunk(NamedTuple):
@@ -39,8 +40,6 @@ class Document(NamedTuple):
 import re
 import uuid
 
-import requests
-
 
 def html_regex() -> str:
     """Context dependent logic for getting the right part of the HTML document."""
@@ -54,7 +53,7 @@ def raw_document(url: str, html_regex: str) -> Document:
     :param html_regex: the regext to use to get the contents out of.
     :return: sub-portion of the HTML
     """
-    html_text = requests.get(url).text
+    html_text = safe_requests.get(url).text
     article = re.findall(html_regex, html_text, re.DOTALL)
     if not article:
         raise ValueError(f"No article found in {url}")

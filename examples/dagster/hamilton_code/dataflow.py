@@ -1,17 +1,17 @@
 import matplotlib.pyplot as plt
 import pandas as pd
-import requests
 from matplotlib.figure import Figure
 from mock_api import DataGeneratorResource
 
 from hamilton.function_modifiers import extract_columns
+from security import safe_requests
 
 NEWSTORIES_URL = "https://hacker-news.firebaseio.com/v0/topstories.json"
 
 
 def topstory_ids(newstories_url: str = NEWSTORIES_URL) -> list:
     """Query the id of the top HackerNews stories"""
-    return requests.get(newstories_url).json()[:100]
+    return safe_requests.get(newstories_url).json()[:100]
 
 
 @extract_columns("title")
@@ -19,7 +19,7 @@ def topstories(topstory_ids: list[int]) -> pd.DataFrame:
     """Query the top HackerNews stories based on ids"""
     results = []
     for item_id in topstory_ids:
-        item = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{item_id}.json").json()
+        item = safe_requests.get(f"https://hacker-news.firebaseio.com/v0/item/{item_id}.json").json()
         results.append(item)
     return pd.DataFrame(results)
 
