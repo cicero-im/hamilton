@@ -47,7 +47,7 @@ def print_out_next_steps(location: str, template: str):
 def fill_and_copy_template(
     template_data: Dict[str, Any], template_location: str, template_dest: str, executable: bool
 ):
-    environment = jinja2.Environment()
+    environment = jinja2.Environment(autoescape=True)
     with open(template_location) as f:
         template = environment.from_string(f.read())
         template_rendered = template.render(**template_data, undefined=jinja2.StrictUndefined)
